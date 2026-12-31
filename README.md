@@ -14,7 +14,10 @@ ChuckStick is a hamstick-style HF whip antenna you can build at home. It uses a 
 
 - **Mount end:** the hex shank of a drill chuck adapter is glued into the pipe. Its other end is the 3/8"-24 thread.
 - **Coil:** enamelled wire, close-wound, at a height that keeps it clear of the whip.
-- **Whip end:** the collet chuck grips a 3 mm whip. Loosen it and the whip slides into the pipe for tuning.
+- **Whip end:** the collet chuck grips a 3 mm spring steel whip. Loosen it and the whip slides into the pipe for tuning.
+- **Cover:** black heat shrink over the whole pipe, fitted last, after tuning.
+
+![The finished stick](docs/images/finished.png)
 
 ## Inside the two ends
 
@@ -24,9 +27,9 @@ ChuckStick is a hamstick-style HF whip antenna you can build at home. It uses a 
 
 ## Plan your own
 
-The [planner](https://ruchirguitar.github.io/ChuckStick/planner/) works out the coil for your pipe, wire and band, then draws a blueprint and a 3D view. It also works offline: download this repository and open `docs/planner/index.html` in a browser. The 3D view needs an internet connection.
+The [planner](https://ruchirguitar.github.io/ChuckStick/#planner) works out the coil for your pipe, wire and band, then draws a blueprint and a 3D view. It also works offline: download this repository and open `docs/index.html` in a browser. The 3D view needs an internet connection.
 
-**Print / save PDF guide** in the planner opens the [full guide page](https://ruchirguitar.github.io/ChuckStick/) with your own sizes, turn counts and blueprint in it, ready to print or save as a PDF.
+**Print / save PDF guide** in the planner prints the whole guide with your own sizes, turn counts and blueprint in it, or saves it as a PDF.
 
 ![Blueprint for 20 m](docs/blueprints/20m.png)
 
@@ -50,7 +53,7 @@ If you build one, please open an issue with your band, turn count and measured f
 | Folder | Contents |
 |---|---|
 | [docs](docs) | Guides, pictures and blueprints |
-| [docs/planner](docs/planner) | The planner page and its calculations |
+| [docs/planner](docs/planner) | The planner and its calculations, used by the main page |
 | [scripts](scripts) | Tools that make the web page, band table, blueprints and wiki, and check the maths |
 | [wiki](wiki) | The same guides as wiki pages |
 

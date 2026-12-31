@@ -81,13 +81,13 @@ function solve(p){
   const cu=CU.find(c=>c[1]>=p.OD+0.2&&c[1]<=p.OD+1.5);
   rec.push(cu?`<b>Base sleeve:</b> ${cu[0]} (about ${cu[1]} mm inside) fits over your ${p.OD} mm pipe with room for epoxy. Cut it ${p.sleeve} mm long.`:`<b>Base sleeve:</b> none of the common copper pipes fits a ${p.OD} mm pipe closely. Use the next size up and fill the gap with epoxy-soaked glass tape, ${p.sleeve} mm long.`);
   // heat shrink
-  const coilOD=p.OD+2*od, needs=Math.max(coilOD,cu?cu[1]+1.5:p.OD+2);
-  const HSZ=[12.7,16,19,25,32,38];const hs=HSZ.find(s=>s>=needs+1&&s/2<=p.OD);
-  rec.push(`<b>Heat shrink:</b> ${hs?hs+' mm':'a size that opens to at least '+Math.ceil(needs+1)+' mm'} 2:1 black, ${Math.round(p.Ls-p.sleeve+20)} mm long. Adhesive-lined is better outdoors.`);
+  const coilOD=p.OD+2*od, needs=Math.max(coilOD,cu?cu[1]+1.5:p.OD+2,16);   // it also has to pass over the chuck
+  const HSZ=[12.7,16,19,25,32,38];const hs=HSZ.find(s=>s>=needs+1&&s/2<=p.OD);out.hs=hs?String(hs):String(Math.ceil(needs+1));out.hsLen=Math.round(p.Ls*1.1/10)*10;
+  rec.push(`<b>Heat shrink:</b> ${hs?hs+' mm':'a size that opens to at least '+Math.ceil(needs+1)+' mm'} 2:1 black, cut ${out.hsLen} mm long. It covers the whole pipe, from the adapter collar to the chuck body. Fit it last, after tuning.`);
   // whip
-  rec.push(`<b>Whip:</b> cut ${W} mm of Ø${p.dw} stainless spring wire. Start with ${Math.round(Lw)} mm showing above the chuck; it tunes from ${Math.round(LwMin)} to ${Math.round(LwMax)} mm.`);
-  if(p.material==='pc')rec.push(`<b>Polycarbonate:</b> it's fine electrically, but it is far more flexible than FRP. It's good for balcony or portable use; on a car at speed it will bend a lot. Keep the heat shrink on it to block UV.`);
-  if(p.material==='pvc')rec.push(`<b>CPVC / PVC:</b> it works electrically, but it's floppy and goes brittle in sunlight. Use it for fixed or portable setups only.`);
+  rec.push(`<b>Whip:</b> cut ${W} mm of Ø${p.dw} spring steel rod. Start with ${Math.round(Lw)} mm showing above the chuck; it tunes from ${Math.round(LwMin)} to ${Math.round(LwMax)} mm.`);
+  if(p.material==='pc')rec.push(`<b>Polycarbonate:</b> it's fine electrically, but it is far more flexible than FRP. It's good for balcony or portable use; keep the heat shrink on it to block UV, and shrink it with gentle heat.`);
+  if(p.material==='pvc')rec.push(`<b>CPVC / PVC:</b> it works electrically, but it's floppy and goes brittle in sunlight. Use it for fixed or portable setups only. A heat gun softens it, so shrink the cover with very gentle heat.`);
   // warnings
   if(out.cb<p.sleeve+20)warn.push(['bad',`The coil doesn't fit: it would run down to ${Math.round(out.cb)} mm, into the base fitting. Use thinner wire, a thicker pipe or a longer shaft, or reduce the tuning range.`]);
   if(out.inCoil)warn.push(['warn',`At its shortest setting the whip reaches ${Math.round(out.ct-out.whipDeep)} mm into the coil. Move the coil lower (larger gap) to keep it clear.`]);

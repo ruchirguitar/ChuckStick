@@ -15,7 +15,7 @@ def reset():
         b.inputs['Base Color'].default_value = (*rgb, 1); b.inputs['Roughness'].default_value = rough; b.inputs['Metallic'].default_value = metal; b.inputs['Alpha'].default_value = alpha; return m
     M = dict(pipe=mat('pipe', (.40,.40,.21), .45), pipecut=mat('pipecut', (.62,.58,.36), .7), steel=mat('steel', (.055,.058,.065), .38, .7), whip=mat('whip', (.72,.74,.77), .25, 1),
       brass=mat('brass', (.83,.56,.17), .27, 1), copper=mat('copper', (.85,.34,.16), .30, 1), wire=mat('wire', (.55,.11,.03), .28, .55), epoxy=mat('epoxy', (.95,.42,.04), .35, 0, .8),
-      solder=mat('solder', (.68,.70,.72), .3, 1), shrink=mat('shrink', (.012,.012,.014), .45), dark=mat('dark', (.01,.01,.01), .6), tape=mat('tape', (.75,.60,.08), .5))
+      solder=mat('solder', (.68,.70,.72), .3, 1), shrink=mat('shrink', (.022,.022,.025), .38), dark=mat('dark', (.01,.01,.01), .6), tape=mat('tape', (.75,.60,.08), .5))
 def mesh(v, f, m, smooth=True):
     d = bpy.data.meshes.new('m'); d.from_pydata(v, [], f); d.update(); o = bpy.data.objects.new('m', d); sc.collection.objects.link(o); d.materials.append(M[m])
     import bmesh; b = bmesh.new(); b.from_mesh(d); bmesh.ops.recalc_face_normals(b, faces=b.faces); b.to_mesh(d); b.free()
@@ -49,11 +49,13 @@ P = lambda x, r, a: (x, r*math.cos(a), r*math.sin(a))
 FR = math.radians(128)                                   # angle that faces the camera
 def helix(x0, x1, r, turns, a1, m='wire'):               # ends at angle a1
     n = max(8, int(abs(turns)*28)); curve([P(x0+(x1-x0)*i/n, r, a1-2*math.pi*turns*(1-i/n)) for i in range(n+1)], WIRE/2, m)
-def lug(x, hole, ro, ang, m='copper'):
+def lug(x, hole, ro, ang, m='copper', tail=False):       # ring lug; the tail is folded back flat along the pipe
     tube(x, x+1, hole, ro, m); c, s = math.cos(ang), math.sin(ang); v = []
-    for px in (x, x+1):
-        for rr, ww in ((ro-1, 3), (ro+5, 2.2)): v += [(px, rr*c-ww*s, rr*s+ww*c), (px, rr*c+ww*s, rr*s-ww*c)]
+    if not tail: return
+    for px in (x-9, x+1):
+        for rr in (ro-.1, ro+.8): v += [(px, rr*c-2.2*s, rr*s+2.2*c), (px, rr*c+2.2*s, rr*s-2.2*c)]
     mesh(v, [(0,1,3,2), (4,5,7,6), (0,1,5,4), (2,3,7,6), (0,2,6,4), (1,3,7,5)], m, False)
+STRAP = lambda a: curve([P(-4.6, 8.4, a), P(-4.6, 10.4, a), P(-2, 10.3, a), P(1, 9.4, a), P(5, 8.8, a), P(12, 8.7, a)], 1.05, 'copper')
 def blob(x, r, a, s=1.7):
     bpy.ops.mesh.primitive_uv_sphere_add(radius=s, location=P(x, r, a)); o = bpy.context.object; o.scale = (1.3, 1, .8); o.data.materials.append(M['solder'])
     for p in o.data.polygons: p.use_smooth = True
@@ -90,36 +92,46 @@ def base(cut=False, L=110, spiral=True, e=0, sleeve=True, strap=True, ep=True):
     la = math.radians(75)
     if strap:
         lug(-5.05-e*62, 5.25, 9.2, la); A['lug'] = P(-4.6-e*62, 8.6, FR)
-        if not e: curve([P(-4.5, 13, la), P(-3, 14.5, la), P(1, 13, la), P(4, 9.5, la), P(12, 8.7, la)], 1.15, 'copper'); blob(11, 8.6, la, 1.9); A['strap'] = P(1, 13.4, la); blob(-4.5, 13.5, la, 1.5)
+        if not e: STRAP(la); blob(11, 8.6, la, 1.7); blob(-4.6, 9.2, la, 1.2); A['strap'] = P(0, 10.4, la)
     if spiral: helix(SLEEVE-3, L, OD/2+WIRE/2, (L-SLEEVE)/LEAD, FR+math.pi); blob(SLEEVE-2, 8.3, FR+math.pi-2*math.pi*(L-SLEEVE)/LEAD, 1.6)
-def top(cut=False, L=110, e=0, spiral=True, whip=True, ep=True, pipe=True, nose=0):
+def top(cut=False, L=110, e=0, spiral=True, whip=True, ep=True, pipe=True, nose=0, tail=True):
     c = 40 if cut else 0
     if pipe:
         if cut: tube(-c, 0, ID/2, OD/2, 'pipe', True, 'pipecut')
         tube(-L, -c, ID/2, OD/2, 'pipe'); A['pipe'] = P(-L+16, OD/2, FR)
     if ep: tube(-TUBE_IN+e*26, e*26, 2.55, ID/2-.03, 'epoxy', cut); A['epoxy'] = P(-22 if cut else -14+e*26, 4.6 if cut else 5, math.radians(200) if cut else FR)
-    lug(e*66, 2.65, 7.8, math.radians(75)); A['lug'] = P(.5+e*66, 7.4, FR)
+    lug(e*66, 2.65, 7.8, math.radians(75), tail=tail); A['lug'] = P(.5+e*66, 7.4, FR)
     tube(-TUBE_IN+e*66, 13+e*66, 1.7, 2.5, 'brass', cut); A['tube'] = P(-18+e*66, 2.5, FR) if not cut else P(-27, 2.2, math.radians(200))
     chuck(e*86, cut, nose or e*22, e*7)
     if whip: rod(-L*.8+e*190, 95+e*190, 1.5, 'whip')
     A['whip'] = P(66 if not e else 262, 1.5, FR); A['whipin'] = P(-37, 1.5, FR)
-    if spiral: helix(-L, -2.5, OD/2+WIRE/2, L/LEAD, math.radians(75)); blob(-1, 8.4, math.radians(75), 1.9); A['joint'] = P(-1, 9.4, math.radians(75))
+    if spiral: helix(-L, -2.5, OD/2+WIRE/2, L/LEAD, math.radians(75)); blob(-6, 8.7, math.radians(75), 1.7); A['joint'] = P(-6, 9.6, math.radians(75))
 def whole(stage=9, shrink=False):                        # the full stick with the plain pipe sections shortened
     CB, n = 118, 49; CT = CB+n*WIRE; Lp = CT+62
     tube(0, Lp, ID/2, OD/2, 'pipe'); r = OD/2+WIRE/2; a = math.radians(75)
     if stage >= 2:
-        adapter(); tube(0, SLEEVE, 7.05, 7.9, 'copper'); lug(-5.05, 5.25, 9.2, a); curve([P(-4.5, 13, a), P(-3, 14.5, a), P(1, 13, a), P(4, 9.5, a), P(12, 8.7, a)], 1.15, 'copper'); blob(11, 8.6, a, 1.9); A['sleeve'] = P(34, 7.9, FR); A['strap'] = P(1, 13.4, a); A['lug'] = P(-4.6, 9, FR)
+        adapter(); tube(0, SLEEVE, 7.05, 7.9, 'copper'); lug(-5.05, 5.25, 9.2, a)
+        if shrink: curve([P(-4.6, 8.4, a), P(-4.6, 10.4, a), P(-2, 10.2, a), P(.5, 8.9, a), P(3, 7.6, a)], 1.05, 'copper')
+        else: STRAP(a)
+        if not shrink: blob(11, 8.6, a, 1.7); blob(-4.6, 9.2, a, 1.2)
+        A['sleeve'] = P(34, 7.9, FR); A['strap'] = P(0, 10.4, a); A['lug'] = P(-4.6, 9, FR)
     k = dict(A); shift = Lp
-    before = set(sc.collection.objects); top(pipe=False, spiral=False, whip=stage >= 6, ep=False)
+    before = set(sc.collection.objects); top(pipe=False, spiral=False, whip=stage >= 6, ep=False, tail=not shrink)
     for o in set(sc.collection.objects)-before: o.location.x += shift
     for q in ('lug', 'chuck', 'nose', 'whip', 'grub'): v = A[q]; A['top_'+q] = (v[0]+shift, v[1], v[2])
     A.update(k); A['pipe'] = P(CB-14, 7, FR)
-    if stage >= 3: helix(CT, Lp-2.5, r, 2.2, a); blob(Lp-1, 8.4, a, 1.9); A['up'] = P(CT+30, 7.6, FR)
+    if stage >= 3 and not shrink: helix(CT, Lp-2.5, r, 2.2, a); blob(Lp-6, 8.7, a, 1.7)
+    if stage >= 3: A['up'] = P(CT+30, 7.6, FR)
     if stage >= 4:
         for i in range(n): lathe([(CB+(i+.5)*WIRE+WIRE*.49*math.cos(t*math.pi/4), r+WIRE*.49*math.sin(t*math.pi/4)) for t in range(8)], 'wire', n=72)
         A['coil'] = P((CB+CT)/2, 8, FR)
-    if stage >= 5: helix(SLEEVE-3, CB, r, 2.2, FR); blob(SLEEVE-1, 8.4, FR-2.2*2*math.pi, 1.6); A['low'] = P(CB-28, 7.6, FR); A['joint'] = P(SLEEVE-1, 8.6, FR)
-    if shrink: tube(SLEEVE-34, Lp-1, 8.3, 8.9, 'shrink'); A['shrink'] = P((CB+CT)/2, 8.9, FR)
+    if stage >= 5 and not shrink: helix(SLEEVE-3, CB, r, 2.2, FR); blob(SLEEVE-1, 8.4, FR-2.2*2*math.pi, 1.6)
+    if stage >= 5: A['low'] = P(CB-28, 7.6, FR); A['joint'] = P(SLEEVE-1, 8.6, FR)
+    if shrink:                                           # black tube over the whole pipe, following the shapes under it
+        out = [(1.5, 8.7), (SLEEVE-1, 8.7), (SLEEVE+4, 7.9), (CB-4, 7.9), (CB-.5, 9.0), (CT+.5, 9.0), (CT+4, 7.9), (Lp-5, 7.9), (Lp-1.5, 8.6), (Lp+2, 8.6), (Lp+3.5, 7.7)]
+        lathe([(x, q-.7) for x, q in out]+out[::-1], 'shrink')
+        helix(SLEEVE, CB, 7.75, 2.2, FR, 'shrink'); helix(CT, Lp-3, 7.75, 2.2, a, 'shrink')
+        A['shrink'] = P(CB-28, 7.9, FR); A['shrink_lo'] = P(2.5, 8.7, FR); A['shrink_hi'] = P(Lp+2, 8.6, FR); A['bulge'] = P((CB+CT)/2, 9, FR)
     A['mid'] = (Lp/2, 0, 0); return Lp
 def shoot(name, cx, width, w, h, el=.50, cz=0):
     d = Vector((-.32, -1, el)).normalized(); c = bpy.data.cameras.new('c'); c.type = 'ORTHO'; c.ortho_scale = width; c.clip_end = 5000; cam = bpy.data.objects.new('c', c); sc.collection.objects.link(cam)

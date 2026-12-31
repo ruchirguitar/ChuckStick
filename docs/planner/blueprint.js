@@ -31,6 +31,8 @@ HS.blueprint=function(p,r){
   // coil
   o+=`<rect class="fcu" x="${x(r.cb)}" y="${Y-hC/2}" width="${Math.max(2,r.lcStart*s)}" height="${hC}" opacity=".9"/>`;
   const nl=Math.min(60,Math.round(r.lcStart*s/2.2));for(let k=1;k<nl;k++){const xx=x(r.cb)+k*(r.lcStart*s/nl);o+=`<path d="M${xx},${Y-hC/2} V${Y+hC/2}" style="stroke:var(--bp);stroke-width:.6"/>`;}
+  // heat shrink over the whole pipe
+  const x9=x(p.Ls)+5;o+=`<path class="hs" d="M${x(0)},${Y-19} H${x9} M${x(0)},${Y+19} H${x9} M${x(0)},${Y-19} V${Y+19} M${x9},${Y-19} V${Y+19}"/><path class="hs" d="M800,26 H830"/><text class="t-s" x="838" y="30">${r.hs} mm black heat shrink, whole pipe</text>`;
   // ferrule + lug
   o+=`<rect class="ln" x="${x(p.Ls)}" y="${Y-hP/2-5}" width="2" height="${hP+10}" style="stroke:var(--bp-cu)"/>`;
   o+=`<polygon class="ln fh" points="${x(p.Ls)+2},${Y-12} ${x(p.Ls+p.lf*0.45)},${Y-12} ${x(p.Ls+p.lf)},${Y-5} ${x(p.Ls+p.lf)},${Y+5} ${x(p.Ls+p.lf*0.45)},${Y+12} ${x(p.Ls)+2},${Y+12}"/>`;
@@ -107,6 +109,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 .bp svg .dm{stroke:var(--bp-acc);fill:none;stroke-width:.9}
 .bp svg .ex{stroke:var(--bp-acc);fill:none;stroke-width:.5;stroke-dasharray:2 2;opacity:.8}
 .bp svg .cu{stroke:var(--bp-cu);fill:none;stroke-width:1.3}
+.bp svg .hs{stroke:var(--bp-line);fill:none;stroke-width:1.2;stroke-dasharray:7 3}
 .bp svg .fcu{fill:var(--bp-cu)}
 .bp svg .fh{fill:rgba(232,241,251,.08)}
 .bp svg .fa{fill:var(--bp-acc)}

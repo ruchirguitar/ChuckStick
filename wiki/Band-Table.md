@@ -30,4 +30,4 @@ All numbers are for a **14 / 10 mm pipe, 1000 mm long**, with a **3 mm whip**. H
 | [10 m](../docs/blueprints/10m.png) | [12 m](../docs/blueprints/12m.png) | [15 m](../docs/blueprints/15m.png) | [17 m](../docs/blueprints/17m.png) |
 | [20 m](../docs/blueprints/20m.png) | [30 m](../docs/blueprints/30m.png) | [40 m](../docs/blueprints/40m.png) | [80 m, 20 AWG](../docs/blueprints/80m.png) |
 
-Using a different pipe, wire or whip? Put your sizes into the [planner](../docs/planner/index.html).
+Using a different pipe, wire or whip? Put your sizes into the [planner](https://ruchirguitar.github.io/ChuckStick/#planner).

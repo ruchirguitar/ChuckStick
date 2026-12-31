@@ -14,7 +14,7 @@ A quarter-wave whip for 20 m is about 5 m tall. ChuckStick is about 2.25 m, so i
 
 ## How the numbers are worked out
 
-The [planner](planner/index.html) treats the pipe and whip as short sections of transmission line. It finds the coil value that makes the whole antenna resonate, then uses Wheeler's formula to turn that into a number of turns. The code is in `docs/planner/solver.js`.
+The [planner](https://ruchirguitar.github.io/ChuckStick/#planner) treats the pipe and whip as short sections of transmission line. It finds the coil value that makes the whole antenna resonate, then uses Wheeler's formula to turn that into a number of turns. The code is in `docs/planner/solver.js`.
 
 ## How far to trust the numbers
 

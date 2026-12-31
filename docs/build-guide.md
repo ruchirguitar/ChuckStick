@@ -1,6 +1,6 @@
 # Build guide
 
-This guide builds a **20 m** stick. For another band, use the numbers in the [band table](band-table.md) or the [planner](planner/index.html). The steps are the same.
+This guide builds a **20 m** stick. For another band, use the numbers in the [band table](band-table.md) or the [planner](https://ruchirguitar.github.io/ChuckStick/#planner). The steps are the same.
 
 Allow two days, because the epoxy needs about 24 hours to cure. Read [Safety](safety.md) before you start, and gather everything in the [parts list](parts-list.md).
 
@@ -15,8 +15,9 @@ Allow two days, because the epoxy needs about 24 hours to cure. Read [Safety](sa
 | Coil position | 666 to 719 mm from the bottom of the pipe |
 | Spiral below the coil | 12 open turns |
 | Spiral above the coil | 5.5 open turns |
-| Whip | 3 mm stainless, cut to 1400 mm, start with 1215 mm showing |
+| Whip | 3 mm spring steel rod, cut to 1400 mm, start with 1215 mm showing |
 | Wire to cut | 4.4 m |
+| Heat shrink | 19 mm heat shrink, 1100 mm long, over the whole pipe |
 
 The coil has about 10% extra turns. You remove some while tuning.
 
@@ -43,7 +44,7 @@ The coil has about 10% extra turns. You remove some while tuning.
 
 1. Take off the nose and collet. Take out the grub screw.
 2. Cut 43 mm of brass tube and remove the burrs inside. Clean the tube, lug and chuck body until they shine.
-3. Slide the M5 ring lug onto the tube, then push about 12 mm of the tube into the back of the chuck. About 30 mm should stick out below the lug.
+3. Slide the M5 ring lug onto the tube, then push about 12 mm of the tube into the back of the chuck. About 30 mm should stick out below the lug. Fold the lug's tail back so it will lie flat along the pipe.
 4. Solder the lug, tube and chuck body together. Use enough heat for the solder to flow, and keep it out of the bore.
 5. Let it cool. Check that the whip still slides through.
 6. Refit the grub screw so it only just touches the tube. Too tight, and it will crush the tube onto the whip.
@@ -67,7 +68,7 @@ The coil has about 10% extra turns. You remove some while tuning.
 2. Epoxy the 60 mm copper sleeve over the bottom of the pipe, level with the end. Keep glue off its outer surface.
 3. Leave both ends to cure for 24 hours.
 4. Sand the coating off the face of the collar on the **thread side**. The lug must touch bare metal.
-5. Put the M10 ring lug over the thread, against the collar. Solder a short copper strap from the lug to the sleeve.
+5. Put the M10 ring lug over the thread, against the collar. Trim off its tail. Solder a short copper strap from the ring to the sleeve and press it flat, so the heat shrink can cover it.
 
 The mount clamps the lug in use, which makes the electrical contact.
 
@@ -103,16 +104,38 @@ The mount clamps the lug in use, which makes the electrical contact.
 
 Do not varnish or cover the coil until this is done.
 
-## Step 10: Finish and seal
-
-![Finished stick](images/step-10.png)
+## Step 10: Solder and varnish
 
 1. Solder the lower spiral to the sleeve properly and trim the spare wire.
-2. Varnish the coil and let it dry.
-3. Fit the heat shrink over the pipe, from the sleeve to just below the top lug. Leave the chuck nose free to turn.
-4. Drill a 1.5 mm drain hole through the pipe about 70 mm from the bottom, clear of the wire and sleeve.
-5. Paint or grease the bare steel of the adapter, but not the thread or the lug contact.
-6. Wrap self-amalgamating tape round the nose and whip outdoors. Put a cap or ball on the whip tip.
-7. Check the tuning once more. Varnish and heat shrink can lower the frequency slightly.
+2. File off any sharp solder points. They can cut the heat shrink.
+3. Varnish the coil and let it dry fully.
+
+## Step 11: Cover the whole pipe with heat shrink
+
+![How to fit the heat shrink](images/heat-shrink.png)
+
+This turns the bare pipe into a finished, black, hamstick-style whip. It also holds the wire still and keeps out rain and sunlight.
+
+1. Cut 1100 mm of black 19 mm heat shrink. This is about 10% longer than the pipe, because the tube also gets shorter as it shrinks.
+2. Take the whip out. Slide the tube on from the whip end, over the chuck, until it reaches the adapter collar.
+3. Check that it covers everything: the copper sleeve, strap, both spirals, coil and top lug.
+4. Warm it with a heat gun on low. Start in the **middle** and work out to each end, turning the stick all the time. This pushes the air out.
+5. Go gently over the glued ends, because heat softens epoxy. Let the stick cool before you bend or load it.
+6. Trim both ends with a sharp knife. Stop at the collar at the bottom, and on the chuck body at the top. The thread, base lug and chuck nose stay uncovered.
+
+![The black cover in place](images/step-11.png)
+
+If you cannot get one long piece, use two. Shrink the **lower** piece first and overlap the upper one by 30 mm, so rain runs off the joint.
+
+## Step 12: Seal and check
+
+![The finished stick](images/finished.png)
+
+1. Drill a 1.5 mm drain hole through the cover and pipe about 70 mm from the bottom, clear of the wire and sleeve.
+2. Paint or grease the bare steel of the adapter, but not the thread or the lug contact.
+3. Wipe the whip with light oil, or give it a thin coat of clear lacquer, because plain spring steel rusts. Keep the part that the collet grips bare and clean.
+4. Refit the whip. Put a cap or ball on its tip.
+5. Check the tuning once more. Varnish and heat shrink can lower the frequency slightly, so you may need to slide the whip in a little.
+6. Outdoors, wrap self-amalgamating tape round the nose and whip.
 
 Write the band, turn count and final whip length on the stick.

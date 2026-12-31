@@ -1,0 +1,98 @@
+<div class="part">
+  <h3>1. Your parts</h3>
+  <div class="box builder">
+    <form class="form" id="f" autocomplete="off">
+      <fieldset>
+        <legend>Band</legend>
+        <div class="row"><label for="i_band">Band</label>
+          <select id="i_band"><option value="28.5">10 m</option><option value="24.94">12 m</option><option value="21.2">15 m</option><option value="18.11">17 m</option><option value="14.2" selected>20 m</option><option value="10.125">30 m</option><option value="7.1">40 m</option><option value="3.65">80 m</option><option value="custom">Custom</option></select></div>
+        <div class="row"><label for="i_f">Frequency<small>MHz, the middle of where you operate</small></label><input id="i_f" type="number" step="0.001" min="1.8" max="54" value="14.2"></div>
+      </fieldset>
+      <fieldset>
+        <legend>Pipe (the shaft)</legend>
+        <div class="row"><label for="i_mat">Material</label>
+          <select id="i_mat"><option value="frp">FRP / glass-epoxy</option><option value="pc">Polycarbonate</option><option value="pvc">CPVC / PVC</option></select></div>
+        <div class="row"><label for="i_OD">Outside diameter<small>mm</small></label><input id="i_OD" type="number" step="0.1" min="6" max="40" value="14"></div>
+        <div class="row"><label for="i_ID">Inside diameter<small>mm</small></label><input id="i_ID" type="number" step="0.1" min="2" max="36" value="10"></div>
+        <div class="row"><label for="i_Ls">Length<small>mm</small></label><input id="i_Ls" type="number" step="5" min="400" max="2500" value="1000"></div>
+      </fieldset>
+      <fieldset>
+        <legend>Wire and whip</legend>
+        <div class="row"><label for="i_awg">Wire gauge<small>Enamelled copper</small></label>
+          <select id="i_awg"><option value="14">14 AWG (1.63 mm)</option><option value="16">16 AWG (1.29 mm)</option><option value="18" selected>18 AWG (1.02 mm)</option><option value="20">20 AWG (0.81 mm)</option><option value="22">22 AWG (0.64 mm)</option><option value="24">24 AWG (0.51 mm)</option><option value="26">26 AWG (0.41 mm)</option></select></div>
+        <div class="row"><label for="i_dw">Whip diameter<small>mm, spring steel rod</small></label><input id="i_dw" type="number" step="0.1" min="1.5" max="8" value="3"></div>
+        <label class="chk" for="i_autoW"><input type="checkbox" id="i_autoW" checked> Recommend the whip length for me</label>
+        <div class="row"><label for="i_W">Whip cut length<small>mm, the whole rod</small></label><input id="i_W" type="number" step="10" min="300" max="3000" value="1410"></div>
+      </fieldset>
+      <fieldset>
+        <legend>Coil position</legend>
+        <label class="chk" for="i_autoP"><input type="checkbox" id="i_autoP" checked> Keep the whip out of the coil (recommended)</label>
+        <div class="slider"><label for="i_gap" style="font-size:14px">Gap from coil top to pipe top</label>
+          <input type="range" id="i_gap" min="0" max="700" step="5" value="330">
+          <div class="sv"><span>coil higher</span><span id="o_gap">330 mm</span><span>coil lower</span></div></div>
+      </fieldset>
+      <details>
+        <summary>More settings</summary>
+        <div class="rows">
+          <div class="row"><label for="i_tr">Tuning range<small>± % the whip must cover</small></label><input id="i_tr" type="number" step="0.5" min="1" max="10" value="3"></div>
+          <div class="row"><label for="i_lead">Spiral pitch<small>mm per turn, open spiral</small></label><input id="i_lead" type="number" step="5" min="15" max="150" value="50"></div>
+          <div class="row"><label for="i_sleeve">Base fitting length<small>mm, copper sleeve</small></label><input id="i_sleeve" type="number" step="5" min="20" max="150" value="60"></div>
+          <div class="row"><label for="i_lf">Chuck length<small>mm, above the pipe top</small></label><input id="i_lf" type="number" step="1" min="20" max="80" value="35"></div>
+          <div class="row"><label for="i_margin">Extra coil turns<small>% to trim off</small></label><input id="i_margin" type="number" step="1" min="0" max="30" value="10"></div>
+          <div class="row"><label for="i_b0">Mount / spring height<small>mm</small></label><input id="i_b0" type="number" step="5" min="0" max="500" value="0"></div>
+        </div>
+      </details>
+    </form>
+
+    <div class="card" aria-live="polite">
+      <div class="kpis">
+        <div class="kpi cu"><small>Coil</small><b id="k1">–</b><span id="k1s"></span></div>
+        <div class="kpi"><small>Coil sits</small><b id="k2">–</b><span id="k2s"></span></div>
+        <div class="kpi"><small>Whip</small><b id="k3">–</b><span id="k3s"></span></div>
+        <div class="kpi"><small>Wire to cut</small><b id="k4">–</b><span id="k4s"></span></div>
+      </div>
+      <div class="stack" id="stack"></div>
+      <div class="warns" id="warns"></div>
+      <div class="recs"><h4>Recommended for your parts</h4><ul id="recs"></ul></div>
+      <div class="actions"><button type="button" class="btn pri" id="b_pdf">Print / save PDF guide</button><a class="btn" href="#build-guide">Full build guide</a><button type="button" class="btn" id="b_copy">Copy build card</button><button type="button" class="btn" id="b_reset">Reset</button></div>
+    </div>
+  </div>
+</div>
+
+<div class="part" id="blueprint">
+  <h3>2. Blueprint</h3>
+  <div class="bp">
+    <p><strong id="bp_title">ChuckStick, 20 m</strong><span>Units mm. Lengths to scale, diameters exaggerated</span></p>
+    <div class="bps"><svg id="bp" viewBox="0 0 1100 673" role="img" aria-label="Blueprint of the antenna with coil, spiral turns, whip and dimensions"></svg></div>
+  </div>
+</div>
+
+<div class="part screen">
+  <h3>3. 3D cutaway</h3>
+  <p class="lede">The same build in three slices: base, coil, and top with the whip. A quarter is cut away so you can see inside. The pale whip segment shows how far it slides while tuning. Untick <strong>Cutaway</strong> to see the finished black stick. Drag to rotate, scroll or pinch to zoom.</p>
+  <div class="box m3">
+    <div class="m3-stage">
+      <div class="m3-bar">
+        <label for="m3ex">Explode <input type="range" id="m3ex" min="0" max="1" step="0.01" value="0"></label>
+        <label for="m3cut"><input type="checkbox" id="m3cut" checked> Cutaway</label>
+        <label for="m3hs"><input type="checkbox" id="m3hs" checked> Heat shrink</label>
+        <label for="m3lab"><input type="checkbox" id="m3lab" checked> Numbers</label>
+      </div>
+      <div class="m3-canvas" id="m3c"><svg id="m3lines" aria-hidden="true"></svg><div id="m3labels"></div></div>
+    </div>
+    <aside><ol id="m3list"></ol></aside>
+  </div>
+</div>
+
+<div class="part">
+  <h3>4. All bands with these parts</h3>
+  <p class="lede screen">One stick per band, built from the same pipe, wire and whip. Click a row to load that band above.</p>
+  <div class="tbl"><table><thead><tr><th>Band</th><th class="n">Coil turns</th><th class="n">Coil length</th><th class="n">Coil from–to</th><th class="n">Spiral below</th><th class="n">Spiral above</th><th class="n">Whip cut</th><th class="n">Whip slides</th><th class="n">Wire to cut</th></tr></thead><tbody id="sweep"></tbody></table></div>
+</div>
+
+<div class="part screen">
+  <h3>5. Build steps in short</h3>
+  <p class="lede">For your settings above. The <a href="#build-guide">full build guide</a> below has pictures and more detail.</p>
+  <ol class="steps" id="steps"></ol>
+  <p class="note">Turn counts may be out by about 15%, which is why you wind a few extra and trim. This browser remembers your settings.</p>
+</div>

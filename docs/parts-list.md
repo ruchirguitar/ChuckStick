@@ -24,7 +24,7 @@ Quantities are for **one stick**. Prices were seen in India on the dates shown a
 | Part | Details | Qty | Price seen |
 |---|---|---|---|
 | Pipe | Glass-epoxy or FRP, 14 mm outside, 10 mm inside | 1 m | ₹100 per metre ([Jay Electricals on IndiaMART](https://www.indiamart.com/proddetail/fiberglass-epoxy-tube-class-f-19445650562.html), Oct 2026) |
-| Whip | 3.0 mm stainless **spring** wire, straight | 1.5 m | Not checked |
+| Whip | 3 mm **spring steel** rod, straight. Sold almost anywhere | 1.5 m | Not checked |
 | Coil wire | 18 AWG enamelled copper (20 AWG for 80 m) | See the [band table](band-table.md) | Not checked |
 
 When you ask for pipe, say "glass epoxy tube" or "FRP insulating tube". Another maker is [ACC Insulations](https://www.accinsulations.com/glass-fiber-tubes), which offers custom sizes.
@@ -47,7 +47,7 @@ When you ask for pipe, say "glass epoxy tube" or "FRP insulating tube". Another 
 | Glass tape | Thin woven tape, to fill the gaps in the bore |
 | Solder and flux | Electrical solder, rosin flux |
 | Coil varnish | From a motor rewinding shop |
-| Heat shrink | 19 mm, 2:1, black, about 1 m |
+| Heat shrink | 19 mm, 2:1, black polyolefin, one 1.2 m piece. It covers the **whole pipe** |
 | Self-amalgamating tape | For the chuck nose |
 | Whip tip cap | Ball or rubber cap, for eye safety |
 
@@ -68,4 +68,4 @@ When you ask for pipe, say "glass epoxy tube" or "FRP insulating tube". Another 
 | Hylam, Bakelite or paper tube | It takes in water |
 | PTFE rod or tube | Too bendy, and epoxy does not stick to it |
 | CPVC or PVC pipe | Too bendy, and sunlight makes it brittle. Short indoor tests only |
-| Soft (annealed) stainless rod | It stays bent |
+| Soft steel or soft stainless rod | It stays bent. The whip must be spring steel |

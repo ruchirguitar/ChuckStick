@@ -12,12 +12,13 @@ PAGES = [('safety', 'Safety first'), ('parts-list', 'Parts list'), ('build-guide
 BANDS = [b for b in json.loads(subprocess.check_output(['node', R/'scripts/band_table.js'])) if b['fits']]
 slug = lambda h: re.sub(r'[^\w\- ]', '', h.strip().lower()).replace(' ', '-')
 g = lambda x: f'{x:g}'
-def vals(b): return dict(band=b['name'], wind=str(b['wind']), awg=b['awg']+' AWG', len=str(round(b['len'])), cb=str(round(b['cb'])), ct=str(round(b['ct'])), low=g(b['low']), up=g(b['up']), W=str(b['W']), Lw=str(round(b['Lw'])), wire=f"{b['wire']:.1f}", Ls='1000', OD='14', ID='10', dw='3', sleeve='60', lead='50')
+def vals(b): return dict(band=b['name'], wind=str(b['wind']), awg=b['awg']+' AWG', len=str(round(b['len'])), cb=str(round(b['cb'])), ct=str(round(b['ct'])), low=g(b['low']), up=g(b['up']), W=str(b['W']), Lw=str(round(b['Lw'])), wire=f"{b['wire']:.1f}", Ls='1000', OD='14', ID='10', dw='3', sleeve='60', lead='50', hs='19', hsl='1100')
 REF = vals(next(b for b in BANDS if b['name'] == '20 m'))
 def pic(src):
     if not src.startswith('images/'): return src
     n = pathlib.Path(src).stem; im = Image.open(D/src).convert('RGB'); im.thumbnail((1400, 1400)); im.save(J/f'{n}.jpg', quality=84, optimize=True, progressive=False); return f'site/{n}.jpg'
 def url(u):
+    if u.endswith('/ChuckStick/#planner'): return '#planner'
     m = re.match(r'([\w-]+)\.md(?:#(.+))?$', u)
     return '#'+(m[2] or m[1]) if m else u
 def inline(t):
@@ -51,7 +52,7 @@ def live(h):                                           # numbers that follow the
     h = h[:a]+f'<p>These steps are set for {span("band")}. The numbers in <strong class="live">this colour</strong> come from your planner settings. The 3D pictures show the 20 m example, so their turn counts may differ.</p>'+h[b:]
     e = re.escape
     for k, pat in [('wind', rf'(?<![\d.]){e(REF["wind"])}(?= turns)'), ('awg', e(REF['awg'])), ('len', rf'(?<=about ){e(REF["len"])}(?= mm long)'), ('cb', rf'\b{e(REF["cb"])}\b'), ('ct', rf'\b{e(REF["ct"])}\b'), ('low', rf'(?<![\d.]){e(REF["low"])}(?= open turns)'),
-                   ('up', rf'(?<![\d.]){e(REF["up"])}(?= open turns)'), ('W', rf'\b{e(REF["W"])}(?= mm)'), ('Lw', rf'\b{e(REF["Lw"])}(?= mm)'), ('wire', rf'(?<![\d.]){e(REF["wire"])}(?= m\b)'), ('band', r'(?<=numbers">)20 m'), ('Ls', r'\b1000(?= mm)'), ('OD', r'\b14(?= mm outside)'), ('ID', r'\b10(?= mm inside)'), ('dw', r'\b3(?= mm (?:stainless|rod))'), ('sleeve', r'(?<=Mark )60\b|\b60(?= mm (?:copper|with))'), ('lead', r'(?<=every )50(?= mm)')]:
+                   ('up', rf'(?<![\d.]){e(REF["up"])}(?= open turns)'), ('W', rf'\b{e(REF["W"])}(?= mm)'), ('Lw', rf'\b{e(REF["Lw"])}(?= mm)'), ('wire', rf'(?<![\d.]){e(REF["wire"])}(?= m\b)'), ('band', r'(?<=numbers">)20 m'), ('Ls', r'\b1000(?= mm)'), ('OD', r'\b14(?= mm outside)'), ('ID', r'\b10(?= mm inside)'), ('dw', r'\b3(?= mm (?:spring|rod))'), ('sleeve', r'(?<=Mark )60\b|\b60(?= mm (?:copper|with))'), ('lead', r'(?<=every )50(?= mm)'), ('hs', r'\b19(?= mm heat)'), ('hsl', r'\b1100(?= mm)')]:
         h, n = re.subn(pat, lambda m: span(k), h); assert n, f'{k} not found in the build guide: update it to match the band table'
     return re.sub(r'<img src="site/step-02\.jpg"[^>]*>', '<svg class="marks" id="marks" viewBox="0 0 1000 210" role="img"></svg>', h)
 def blocks(parts):                                     # keep each heading with its picture and text when printing
@@ -64,43 +65,36 @@ body = ''
 for f, t in PAGES:
     h = blocks(convert((D/f'{f}.md').read_text()))
     if f == 'build-guide': h = live(h)
-    if f == 'parts-list': h = '<p>Sizes here are for the 20 m example. Use the pipe, wire and whip sizes in <a href="#your-build">Your build</a>.</p>'+h.replace('<tbody>', '<tbody class="tick">')
+    if f == 'parts-list': h = '<p>Sizes here are for the 20 m example. For your own build, use the sizes from the <a href="#planner">planner</a>.</p>'+h.replace('<tbody>', '<tbody class="tick">')
     body += f'<section id="{f}"><h2>{t}</h2>{h}</section>\n'
-opts = ''.join(f'<option value="{b["f"]:g}">{b["name"]}</option>' for b in BANDS)
+opts = ''.join(f'<option value="{b["f"]:g}">{b["name"]}</option>' for b in BANDS)+'<option value="custom">Custom</option>'
 rec = ''.join(f'<tr><td>{x}</td><td></td></tr>' for x in ('Band and target frequency', 'Pipe: outside, inside and length', 'Coil turns wound', 'First dip (MHz)', 'Coil turns after trimming', 'Final whip length showing (mm)', 'Final dip (MHz) and SWR', 'Mount and ground used', 'Built by, date', 'Notes'))
 SCRIPT = r'''
-const $=id=>document.getElementById(id),KEY='chuckstick.v1',qs=new URLSearchParams(location.search);
-let saved=null;try{saved=JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){}
-const given=HS.fromQuery(qs),raw=Object.assign({},HS.DEF,Object.keys(given).length?given:saved||{});
-const name=f=>{const o=[...$('band').options].find(o=>Math.abs(o.value-f)<.6&&o.value!=='custom');return o?o.text:HS.fmt(f,3)+' MHz';};
+(function(){const $=id=>document.getElementById(id);
 function marks(v,ok){const s=$('marks');if(!s)return;if(!ok){s.innerHTML='';return;}const L=+v.Ls,X=z=>40+z*920/L,cb=+v.cb,ct=+v.ct,sl=+v.sleeve,c='#a84a22';let o=`<title>Pipe marks: ${sl}, ${cb} and ${ct} mm from the bottom</title><rect x="40" y="52" width="920" height="34" rx="3" fill="#ddddb0" stroke="#1b2430" stroke-width="2"/><rect x="${X(cb)}" y="52" width="${Math.max(3,X(ct)-X(cb))}" height="34" fill="#e5a788" stroke="${c}"/><path d="M40 32H960M40 26v12M960 26v12" stroke="${c}" stroke-width="1.5" fill="none"/><text x="500" y="22" text-anchor="middle" font-size="16" fill="${c}">Pipe, ${L} mm</text>`;
  const P=[[0,'Bottom'],[sl,'Sleeve top'],[cb,'Coil bottom'],[ct,'Coil top'],[L,'Pipe top']].map(([z,l])=>({z,l,x:X(z)}));for(let i=1;i<4;i++)P[i].x=Math.max(P[i].x,P[i-1].x+88);for(let i=3;i>0;i--)P[i].x=Math.min(P[i].x,P[i+1].x-88);
  P.forEach(({z,l,x})=>{o+=`<path d="M${X(z)} 86V108L${x} 128" stroke="${c}" stroke-width="2" fill="none"/><text x="${x}" y="152" text-anchor="middle" font-size="21" font-weight="700" fill="${c}">${z}</text><text x="${x}" y="174" text-anchor="middle" font-size="15" fill="#56606c">${l}</text>`;});s.innerHTML=o;}
-function show(){const p=HS.params(raw);let r=null;try{r=HS.solve(p);}catch(e){}const calc=r&&!r.noCoil,ok=calc&&!r.warn.some(w=>w[0]==='bad'),n=x=>String(Math.round(x)),h=x=>String(HS.half(x));
- const v={band:name(p.f),awg:p.awg+' AWG',Ls:n(p.Ls),OD:String(p.OD),ID:String(p.ID),dw:String(p.dw),sleeve:n(p.sleeve),lead:n(p.lead)};
- if(ok)Object.assign(v,{wind:n(r.nStart),len:n(r.lcStart),cb:n(r.cb),ct:n(r.ct),low:h(r.nLow),up:h(r.nUp),W:n(r.W),Lw:n(r.Lw),wire:r.wireTotal.toFixed(1)});
- document.querySelectorAll('[data-v]').forEach(e=>{e.textContent=v[e.dataset.v]??'–';});marks(v,ok);$('bp').innerHTML=HS.blueprint(p,ok?r:null);$('bp_title').textContent=`${v.band} (${HS.fmt(p.f,3)} MHz)`;
- $('warns').innerHTML=(calc?r.warn:[['bad','These settings do not need a coil, or one of them is out of range. Change them in the planner.']]).map(([c,t])=>`<p class="${c}">${t}</p>`).join('');
- $('recs').innerHTML=ok?r.rec.map(x=>`<li>${x}</li>`).join(''):'';
- $('build').innerHTML=[['Band',`${v.band}, ${HS.fmt(p.f,3)} MHz`],['Pipe',`${v.Ls} mm long, ${v.OD} mm outside, ${v.ID} mm inside`],['Wire',ok?`${v.awg}, cut ${v.wire} m`:v.awg],['Coil',ok?`${v.wind} turns, ${v.cb} to ${v.ct} mm from the bottom`:'–'],['Open spirals',ok?`${v.low} turns below, ${v.up} above`:'–'],['Whip',ok?`${v.dw} mm, cut ${v.W} mm, start with ${v.Lw} mm showing`:'–'],['Tuning',ok?`about ${HS.fmt(r.dfTurn,r.dfTurn<10?1:0)} kHz per turn, ${HS.fmt(r.dfCm)} kHz per cm of whip`:'–']].map(([a,b])=>`<tr><th scope="row">${a}</th><td>${b}</td></tr>`).join('');
- const o=[...$('band').options].find(o=>Math.abs(o.value-p.f)<1e-6);if(o)$('band').value=o.value;else{let c=$('band').querySelector('[value=custom]');if(!c){c=new Option('','custom');$('band').add(c);}c.text=HS.fmt(p.f,3)+' MHz';$('band').value='custom';}
- $('wire').value=p.awg;$('plan').href='planner/index.html?'+HS.toQuery(raw);document.title=`ChuckStick build guide, ${v.band}`;}
-function changed(){try{localStorage.setItem(KEY,JSON.stringify(raw));history.replaceState(null,'','?'+HS.toQuery(raw)+location.hash);}catch(e){}show();}
-$('band').addEventListener('change',e=>{if(e.target.value==='custom')return;raw.f=+e.target.value;changed();});$('wire').addEventListener('change',e=>{raw.awg=e.target.value;changed();});
-$('print').addEventListener('click',()=>print());show();
-if(qs.get('print')){try{history.replaceState(null,'','?'+HS.toQuery(raw));}catch(e){}addEventListener('load',()=>setTimeout(()=>print(),400));}
+function show(){const {P:p,R:r,OK:ok,name}=window.hamBuild,n=x=>String(Math.round(x)),h=x=>String(HS.half(x));
+ const v={band:name,awg:p.awg+' AWG',Ls:n(p.Ls),OD:String(p.OD),ID:String(p.ID),dw:String(p.dw),sleeve:n(p.sleeve),lead:n(p.lead)};
+ if(ok)Object.assign(v,{wind:n(r.nStart),len:n(r.lcStart),cb:n(r.cb),ct:n(r.ct),low:h(r.nLow),up:h(r.nUp),W:n(r.W),Lw:n(r.Lw),wire:r.wireTotal.toFixed(1),hs:r.hs,hsl:n(r.hsLen)});
+ document.querySelectorAll('[data-v]').forEach(e=>{e.textContent=v[e.dataset.v]??'–';});marks(v,ok);
+ $('band').value=$('i_band').value;$('wire').value=p.awg;document.title=`ChuckStick build guide, ${name}`;}
+const set=(id,v)=>{$(id).value=v;$(id).dispatchEvent(new Event('input',{bubbles:true}));};
+$('band').addEventListener('change',e=>{if(e.target.value==='custom'){$('i_f').focus();show();}else set('i_band',e.target.value);});$('wire').addEventListener('change',e=>set('i_awg',e.target.value));
+$('print').addEventListener('click',()=>print());addEventListener('ham:update',show);show();})();
 '''
 page = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ChuckStick build guide</title>
-<meta name="description" content="Build a homebrew HF whip antenna for 10 to 80 m around a drill chuck adapter. Parts list, steps, blueprints and PDF."><style>{(R/"scripts/site.css").read_text()}</style></head><body>
+<meta name="description" content="Build a homebrew HF whip antenna for 10 to 80 m around a drill chuck adapter. Parts list, steps, blueprints and PDF."><style>{(R/"scripts/site.css").read_text()}</style><link rel="stylesheet" href="planner/planner.css"></head><body>
 <header class="hero"><img src="{pic("images/banner.png")}" alt="ChuckStick, a homebrew HF whip for 10 to 80 m, built around a drill chuck adapter"></header>
-<div class="bar"><div><label for="band">Band</label><select id="band">{opts}</select><label for="wire">Wire</label><select id="wire">{"".join(f"<option value={a}>{a} AWG</option>" for a in (14,16,18,20,22,24,26))}</select><span class="sp"></span><a class="btn" id="plan" href="planner/index.html">Change pipe or whip</a><button class="btn main" id="print" type="button">Print / save PDF</button></div></div>
+<div class="bar"><div><label for="band">Band</label><select id="band">{opts}</select><label for="wire">Wire</label><select id="wire">{"".join(f"<option value={a}>{a} AWG</option>" for a in (14,16,18,20,22,24,26))}</select><span class="sp"></span><a class="btn" id="plan" href="#planner">Change pipe or whip</a><button class="btn main" id="print" type="button">Print / save PDF</button></div></div>
 <main><section class="first"><h2><span data-v="band">20 m</span> build guide</h2><p>ChuckStick is a hamstick-style HF whip you can build at home. A drill chuck adapter gives it the 3/8"-24 mount thread, and a small brass collet chuck holds the whip. One stick covers one band.</p>
 <blockquote><p><strong>Not yet built or measured.</strong> The coil numbers are calculated and some part sizes are estimates. Do not drive with it.</p></blockquote>
-<nav aria-label="Contents"><a href="#your-build">Your build</a>{"".join(f'<a href="#{f}">{t}</a>' for f, t in PAGES)}</nav>
-<img src="{pic("images/overview.png")}" alt="Labelled view of the antenna"></section>
-<section id="your-build"><h2>Your build</h2><div id="warns" aria-live="polite"></div><div class="tw"><table class="yb"><tbody id="build"></tbody></table></div><div class="bp" id="blueprint"><p><strong>ChuckStick, <span id="bp_title"></span></strong><span>Units mm. Lengths to scale, diameters exaggerated</span></p><div class="bps"><svg id="bp" viewBox="0 0 1100 673" role="img" aria-label="Blueprint of this build"></svg></div></div><h3>Recommended for your parts</h3><ul id="recs"></ul></section>
+<nav aria-label="Contents"><a href="#planner">Planner</a>{"".join(f'<a href="#{f}">{t}</a>' for f, t in PAGES)}</nav>
+<img src="{pic("images/finished.png")}" alt="The finished stick, covered in black heat shrink"><img src="{pic("images/overview.png")}" alt="Labelled view of the antenna before the heat shrink goes on"></section>
+<section id="planner"><h2>Planner: your build</h2><p class="screen">Enter your pipe, wire and band. The planner works out the coil, both spirals and the whip, then fills in the rest of this page with your numbers. The chuck and adapter sizes are estimates, so measure your own parts.</p>
+{(D/"planner/planner.html").read_text()}</section>
 {body}<section id="record" class="record"><h2>Build record</h2><p>Print this page and fill it in as you go.</p><div class="tw"><table><tbody>{rec}</tbody></table></div></section>
-<footer>ChuckStick is not affiliated with the makers of Hamstick antennas, or with any seller or brand named here. Guides and pictures: CC BY 4.0. Code: MIT.</footer></main><script src="planner/solver.js"></script><script src="planner/blueprint.js"></script><script>{SCRIPT}</script></body></html>'''
+<footer>ChuckStick is not affiliated with the makers of Hamstick antennas, or with any seller or brand named here. Guides and pictures: CC BY 4.0. Code: MIT.</footer></main><script src="planner/solver.js"></script><script src="planner/blueprint.js"></script><script src="planner/planner.js"></script><script>{SCRIPT}</script><script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script><script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script><script src="planner/planner3d.js"></script></body></html>'''
 ids = re.findall(r'\bid="([^"]+)"', page); assert len(ids) == len(set(ids)), [x for x in ids if ids.count(x) > 1]
 bad = [a for a in re.findall(r'href="#([^"]+)"', page) if a not in ids]+[u for u in re.findall(r'(?:src|href)="(?!#|https?:)([^"?]+)', page) if not (D/u).exists()]; assert not bad, bad
 (D/'index.html').write_text(page); (D/'.nojekyll').touch(); print('docs/index.html', len(page)//1024, 'KB, links and pictures OK')
