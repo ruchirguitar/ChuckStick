@@ -58,6 +58,18 @@ The coil has about 10% extra turns. You remove some while tuning.
 3. Soak the tape in slow epoxy and push the tube in until the lug sits flat on the pipe end.
 4. Keep the chuck in line with the pipe. Turn the rod now and then as the epoxy sets, then pull it out before it hardens fully.
 
+### Using a whip ferrule instead
+
+A [whip ferrule](Parts-List.md#another-choice-for-the-whip-end-a-whip-ferrule) replaces the collet chuck and brass tube, so you skip Step 3.
+
+1. Loosen the set screws. Check that the whip slides right through the ferrule.
+2. Sand the face under the ferrule's hex body to bare metal. Put an M10 ring lug over the thread, against that face, and solder it there. Keep solder off the set screws and out of the hole.
+3. Wrap the thread in thin glass tape until it is a snug push fit in the pipe. Grease a rod and put it through the hole, so epoxy cannot block it.
+4. Glue the thread into the pipe with slow epoxy, until the lug sits flat on the pipe end. Turn the rod now and then, and pull it out before the epoxy sets hard.
+5. Fold the lug's tail along the pipe and solder the upper spiral to it, as in Step 6.
+
+To tune, loosen the set screws, slide the whip, then tighten them again. End the heat shrink below the set screws so you can still reach them. The thread is shorter than the brass tube, so pull and bend the joint gently to test it before you use the stick.
+
 ## Step 5: Fit the mount end
 
 ![Mount end fitted](../docs/images/step-05.png)

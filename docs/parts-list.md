@@ -19,6 +19,20 @@ Quantities are for **one stick**. Prices were seen in India on the dates shown a
 - The adapter must be 3/8"-24 UNF. Some drill adapters are 1/2"-20, and some listings also say M10.
 - A round **SDS-Plus** version of the adapter also exists. Its shank is about 10 mm, so it may suit a 10 mm bore better. It has not been tried here.
 
+### Another choice for the whip end: a whip ferrule
+
+You can use a ready-made **whip ferrule** in place of the brass collet chuck and the 5 mm brass tube. It is a tapered metal nose with small set screws that hold the whip. Shops also call it an antenna ferrule or a whip adapter. It is easier to find in the USA than in India.
+
+| Example | Details | Price seen |
+|---|---|---|
+| [Max-Gain Systems](https://mgs4u.com/product/125-antenna-ferrule-3-8-x-24-thread-male/) | 0.125" ferrule, 3/8"-24 male thread, set screws | $5.99, Dec 2026 |
+| [American Radio Supply PCM-CB55](https://www.americanradiosupply.com/125-chrome-plated-brass-antenna-stinger-whip-base-ferrule-3-8-24t/) | 0.125" ferrule, 3/8"-24 male thread, set screws. Listed with a pass-through bore | $7.99, Dec 2026 |
+
+- Choose the **0.125" (3.2 mm)** size for a 3 mm whip. The common 0.100" size is too small.
+- The hole must go **all the way through**, so the whip can slide into the pipe for tuning. Ask the seller if the listing does not say so.
+- You also need an M10 ring lug at the top in place of the M5 one.
+- We have not tried these two parts. See [how to fit one](build-guide.md#using-a-whip-ferrule-instead).
+
 ## Pipe, whip and wire
 
 | Part | Details | Qty | Price seen |
