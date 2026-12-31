@@ -150,4 +150,4 @@ picture('finished', 'The finished stick', 'Black heat shrink covers the whole pi
 # banner
 d = D(1800, 830, NAVY); [d.p(f'M{x} 0 V830', '#1D3E63', 1) for x in range(0, 1800, 60)]; [d.p(f'M0 {y} H1800', '#1D3E63', 1) for y in range(0, 830, 60)]
 d.t(90, 145, 'ChuckStick', 104, '#fff', w=700); d.t(94, 200, 'A homebrew HF whip for 10 to 80 m, built around a drill chuck adapter', 32, '#BFD3E6')
-d.img('whole', 0, 125, 1); d.img('finished', 0, 330, 1); d.t(1640, 420, 'Inside', 28, '#BFD3E6', 'middle', 600); d.t(1640, 625, 'Finished', 28, '#BFD3E6', 'middle', 600); d.save('banner')
+d.img('whole', 0, 125, 1); d.img('finished', 0, 330, 1); d.t(1640, 420, 'Inside', 28, '#BFD3E6', 'middle', 600); d.t(1640, 625, 'Finished', 28, '#BFD3E6', 'middle', 600); d.t(1710, 778, 'Not to scale: the real pipe is 1 m long', 28, '#FFCF6B', 'end', 600); d.save('banner')
