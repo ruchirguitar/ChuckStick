@@ -4,7 +4,7 @@
 
 ChuckStick is a hamstick-style HF whip antenna you can build at home. It uses a low-cost drill chuck adapter for the 3/8"-24 mount thread and a small brass collet chuck to hold the whip. One stick covers one band, from 10 m to 80 m.
 
-**[Build guide](docs/build-guide.md)** · [Parts list](docs/parts-list.md) · [Band table](docs/band-table.md) · [Tuning](docs/tuning.md) · [Mounting and ground](docs/mounting.md) · [Mounting on a car](docs/mounting.md#mounting-on-a-car) · [Troubleshooting](docs/troubleshooting.md) · [How it works](docs/how-it-works.md) · [Safety](docs/safety.md)
+**[Web guide with print and PDF](https://ruchirguitar.github.io/ChuckStick/)** · [Build guide](docs/build-guide.md) · [Parts list](docs/parts-list.md) · [Band table](docs/band-table.md) · [Tuning](docs/tuning.md) · [Mounting and ground](docs/mounting.md) · [Mounting on a car](docs/mounting.md#mounting-on-a-car) · [Troubleshooting](docs/troubleshooting.md) · [How it works](docs/how-it-works.md) · [Safety](docs/safety.md)
 
 > **Not yet built or measured.** The coil numbers are calculated, and some part sizes are estimates. Use it on a balcony, in the field or on a parked vehicle. Do not drive with it. Read [Safety](docs/safety.md) first.
 
@@ -24,9 +24,9 @@ ChuckStick is a hamstick-style HF whip antenna you can build at home. It uses a 
 
 ## Plan your own
 
-The [planner](docs/planner/index.html) works out the coil for your pipe, wire and band, then draws a blueprint and a 3D view. Download this repository and open `docs/planner/index.html` in a browser. The 3D view needs an internet connection.
+The [planner](https://ruchirguitar.github.io/ChuckStick/planner/) works out the coil for your pipe, wire and band, then draws a blueprint and a 3D view. It also works offline: download this repository and open `docs/planner/index.html` in a browser. The 3D view needs an internet connection.
 
-**Print / save PDF guide** in the planner opens the [full guide page](docs/index.html) with your own sizes, turn counts and blueprint in it, ready to print or save as a PDF.
+**Print / save PDF guide** in the planner opens the [full guide page](https://ruchirguitar.github.io/ChuckStick/) with your own sizes, turn counts and blueprint in it, ready to print or save as a PDF.
 
 ![Blueprint for 20 m](docs/blueprints/20m.png)
 
