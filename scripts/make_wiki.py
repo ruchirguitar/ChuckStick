@@ -38,6 +38,6 @@ ChuckStick is a homebrew HF whip antenna built around a drill chuck adapter. One
 
 ![What goes where](images/overview.png)
 
-> Not yet built or measured. Read [Safety](safety.md) first, and do not drive with the antenna fitted.
+> Built and tested on 10, 15, 20 and 40 m, with some trial and error in the tuning. The other bands are calculated only. Read [Safety](safety.md) first, and do not drive with the antenna fitted.
 '''))
 (out/'_Sidebar.md').write_text(('**[[ChuckStick|Home]]**\n\n' if repo else '**[ChuckStick](Home.md)**\n\n') + fix(index) + '\n')

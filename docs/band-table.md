@@ -2,7 +2,7 @@
 
 All numbers are for a **14 / 10 mm pipe, 1000 mm long**, with a **3 mm whip**. Heights are measured from the bottom of the pipe. "Wind first" includes about 10% extra turns to trim off.
 
-> These are calculated starting points, not measurements.
+> Sticks for **10, 15, 20 and 40 m** have been built and tested, with some trial and error in the tuning. The numbers below are calculated starting points for every band, not the final turn counts.
 
 | Band | Wire | Wind first | Calculated | Coil length | Coil from–to | Spiral below | Spiral above | Whip cut | Whip showing: start (range) | Wire to cut |
 |---|---|---|---|---|---|---|---|---|---|---|

@@ -1,6 +1,6 @@
 # Safety
 
-This is a homebrew design that has not been tested for strength, power or weather. You build and use it at your own risk.
+This is a homebrew design. Sticks for four bands have been built and tested, but there are no strength, power or weather ratings for it. You build and use it at your own risk.
 
 ## Using it
 

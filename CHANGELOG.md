@@ -8,4 +8,4 @@
 - The planner is now part of the main page, with clearer short steps.
 - Heat shrink over the whole pipe has its own step, drawings and planner numbers.
 - The whip is a 3 mm spring steel rod.
-- Nothing has been built or measured yet.
+- Built and tested on 10, 15, 20 and 40 m. The other bands are calculated only.

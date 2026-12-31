@@ -6,7 +6,7 @@ ChuckStick is a hamstick-style HF whip antenna you can build at home. It uses a 
 
 **[Web guide with print and PDF](https://ruchirguitar.github.io/ChuckStick/)** · [Build guide](docs/build-guide.md) · [Parts list](docs/parts-list.md) · [Band table](docs/band-table.md) · [Tuning](docs/tuning.md) · [Mounting and ground](docs/mounting.md) · [Mounting on a car](docs/mounting.md#mounting-on-a-car) · [Troubleshooting](docs/troubleshooting.md) · [How it works](docs/how-it-works.md) · [Safety](docs/safety.md)
 
-> **Not yet built or measured.** The coil numbers are calculated, and some part sizes are estimates. Use it on a balcony, in the field or on a parked vehicle. Do not drive with it. Read [Safety](docs/safety.md) first.
+> **Built and tested on 10, 15, 20 and 40 m,** with some trial and error in the tuning. The other bands are calculated only. Turn counts are starting points, so expect to trim, and measure your own chuck and adapter. Use it on a balcony, in the field or on a parked vehicle. Do not drive with it. Read [Safety](docs/safety.md) first.
 
 ## What goes where
 
@@ -40,11 +40,12 @@ There is a [blueprint for every band](docs/band-table.md#blueprints).
 | Item | Status |
 |---|---|
 | Whip fits through the chuck | Confirmed on the real part with a 3 mm rod |
-| Coil numbers | Calculated. Two methods agree within 1.5% on frequency. [Not measured](docs/how-it-works.md#how-far-to-trust-the-numbers) |
+| 10, 15, 20 and 40 m | Built and tested. Tuning took some trial and error |
+| 12, 17, 30 and 80 m | Calculated only |
+| Coil numbers | Calculated [starting points](docs/how-it-works.md#how-far-to-trust-the-numbers). Final turn counts from the built sticks are not recorded here yet |
 | Adapter and chuck sizes | Estimates. Measure yours |
-| Finished antenna | Not yet built or measured |
-| Strength and weatherproofing | Not tested |
-| Power handling | Not tested |
+| Strength and weatherproofing | No figures yet |
+| Power handling | No figures yet |
 
 If you build one, please open an issue with your band, turn count and measured frequency.
 

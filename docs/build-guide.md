@@ -4,7 +4,7 @@ This guide builds a **20 m** stick. For another band, use the numbers in the [ba
 
 Allow two days, because the epoxy needs about 24 hours to cure. Read [Safety](safety.md) before you start, and gather everything in the [parts list](parts-list.md).
 
-> This design has not been built and measured yet. Dry-fit every joint before you glue it.
+> Built and tested on 10, 15, 20 and 40 m. Tuning takes some trial and error, so wind the extra turns and allow time to trim. Dry-fit every joint before you glue it.
 
 ## 20 m numbers
 
