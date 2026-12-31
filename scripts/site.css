@@ -12,6 +12,7 @@ blockquote{margin:18px 0;padding:12px 18px;background:#fbebcb;border-left:5px so
 .tw{overflow-x:auto;margin:16px 0}table{border-collapse:collapse;background:var(--card);width:100%;font-size:16px}th,td{padding:9px 12px;border:1px solid var(--line);text-align:left;vertical-align:top}th{background:#eae5da}thead:has(th:empty):not(:has(th:not(:empty))){display:none}
 #band-table table{font-size:14px}#band-table td{white-space:nowrap}pre{background:#e9e4d9;padding:12px;border-radius:8px;overflow:auto}code{font-size:.92em}
 [data-v],.live{font-weight:700;color:var(--cu)}.note{color:var(--sub);font-size:15px}.only-print{display:none}footer{margin-top:70px;border-top:1px solid var(--line);padding-top:18px;color:var(--sub);font-size:15px}
+.reel video{display:block;width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:12px;background:#14304f}
 @media(max-width:600px){body{font-size:16px}h2{font-size:28px}.bar .sp{display:none}.bar{position:static}}
 @page{size:A4;margin:14mm 14mm 16mm;@bottom-left{content:"ChuckStick build guide";font:8pt sans-serif;color:#666}@bottom-right{content:"Page " counter(page) " of " counter(pages);font:8pt sans-serif;color:#666}}
 @media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{font-size:10pt;line-height:1.42;background:#fff}.bar,nav,.no-print{display:none!important}.only-print{display:block}main{padding:0;max-width:none}.hero{border-radius:6px;overflow:hidden}

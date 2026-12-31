@@ -8,6 +8,12 @@ ChuckStick is a hamstick-style HF whip antenna you can build at home. It uses a 
 
 > **Built and tested on 10, 15, 20 and 40 m,** with some trial and error in the tuning. The other bands are calculated only. Turn counts are starting points, so expect to trim, and measure your own chuck and adapter. Use it on a balcony, in the field or on a parked vehicle. Do not drive with it. Read [Safety](docs/safety.md) first.
 
+## Watch the build
+
+[<img src="docs/site/build-reel.jpg" width="270" alt="Watch the 42 second build video">](https://ruchirguitar.github.io/ChuckStick/#video)
+
+Click the picture to watch the 42 second video on the web page.
+
 ## What goes where
 
 ![Labelled view of the antenna](docs/images/overview.png)
