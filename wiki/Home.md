@@ -13,6 +13,14 @@ ChuckStick is a homebrew HF whip antenna built around a drill chuck adapter. One
 - [Troubleshooting](Troubleshooting.md)
 - [How it works](How-It-Works.md)
 
+## Watch the build
+
+<a href="https://ruchirguitar.github.io/ChuckStick/#video"><img src="../docs/site/build-reel.jpg" width="270" alt="Watch the 42 second build video"></a>
+
+**[▶ Watch the build in 42 seconds](https://ruchirguitar.github.io/ChuckStick/#video)**
+
+## What goes where
+
 ![What goes where](../docs/images/overview.png)
 
 > Built and tested on 10, 15, 20 and 40 m, with some trial and error in the tuning. The other bands are calculated only. Read [Safety](Safety.md) first, and do not drive with the antenna fitted.

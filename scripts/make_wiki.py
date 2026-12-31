@@ -24,9 +24,14 @@ def link(m):
     if bang: return f'![{text}](https://raw.githubusercontent.com/{repo}/main/{full})'
     return f'[{text}](https://github.com/{repo}/{"tree" if (ROOT/full).is_dir() else "blob"}/main/{full}{frag})'
 
+# GitHub wikis cannot play a video file, so a picture links to the player on the web page
+VIDEO = 'https://ruchirguitar.github.io/ChuckStick/#video'
+poster = f'https://raw.githubusercontent.com/{repo}/main/docs/site/build-reel.jpg' if repo else '../docs/site/build-reel.jpg'
+REEL = f'<a href="{VIDEO}"><img src="{poster}" width="270" alt="Watch the 42 second build video"></a>\n\n**[▶ Watch the build in 42 seconds]({VIDEO})**'
 fix = lambda s: re.sub(r'(!?)\[([^\]]*)\]\(([^)\s]+)\)', link, s)
 out.mkdir(parents=True, exist_ok=True)
 for a, b, _ in PAGES: (out/f'{b}.md').write_text(fix((ROOT/'docs'/f'{a}.md').read_text()))
+g = out/'Build-Guide.md'; t = g.read_text(); assert t.count('## 20 m numbers') == 1; g.write_text(t.replace('## 20 m numbers', REEL+'\n\n## 20 m numbers'))
 index = '\n'.join(f'- [{t}]({a}.md)' for a, _, t in PAGES)
 (out/'Home.md').write_text(fix(f'''# ChuckStick wiki
 
@@ -36,10 +41,16 @@ ChuckStick is a homebrew HF whip antenna built around a drill chuck adapter. One
 
 {index}
 
+## Watch the build
+
+{REEL}
+
+## What goes where
+
 ![What goes where](images/overview.png)
 
 > Built and tested on 10, 15, 20 and 40 m, with some trial and error in the tuning. The other bands are calculated only. Read [Safety](safety.md) first, and do not drive with the antenna fitted.
 
 If ChuckStick is useful to you, you can [buy me a coffee ☕](https://buymeacoffee.com/ruchir.vu22pr).
 '''))
-(out/'_Sidebar.md').write_text(('**[[ChuckStick|Home]]**\n\n' if repo else '**[ChuckStick](Home.md)**\n\n') + fix(index) + '\n')
+(out/'_Sidebar.md').write_text(('**[[ChuckStick|Home]]**\n\n' if repo else '**[ChuckStick](Home.md)**\n\n') + fix(index) + f'\n- [Build video]({VIDEO})\n')

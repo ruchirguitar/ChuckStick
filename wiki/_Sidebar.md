@@ -8,3 +8,4 @@
 - [Safety](Safety.md)
 - [Troubleshooting](Troubleshooting.md)
 - [How it works](How-It-Works.md)
+- [Build video](https://ruchirguitar.github.io/ChuckStick/#video)

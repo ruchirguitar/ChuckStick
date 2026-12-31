@@ -6,6 +6,10 @@ Allow two days, because the epoxy needs about 24 hours to cure. Read [Safety](Sa
 
 > Built and tested on 10, 15, 20 and 40 m. Tuning takes some trial and error, so wind the extra turns and allow time to trim. Dry-fit every joint before you glue it.
 
+<a href="https://ruchirguitar.github.io/ChuckStick/#video"><img src="../docs/site/build-reel.jpg" width="270" alt="Watch the 42 second build video"></a>
+
+**[▶ Watch the build in 42 seconds](https://ruchirguitar.github.io/ChuckStick/#video)**
+
 ## 20 m numbers
 
 | Item | Value |
