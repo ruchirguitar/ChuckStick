@@ -58,6 +58,10 @@ If you build one, please open an issue with your band, turn count and measured f
 | [scripts](scripts) | Tools that make the web page, band table, blueprints and wiki, and check the maths |
 | [wiki](wiki) | The same guides as wiki pages |
 
+## Support
+
+If ChuckStick is useful to you, you can [buy me a coffee ☕](https://buymeacoffee.com/ruchir.vu22pr). It supports my work on this and other ham radio projects.
+
 ## Licence and names
 
 Code is under the [MIT licence](LICENSE). Guides and pictures are under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [credits](CREDITS.md).
