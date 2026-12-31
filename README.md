@@ -1,0 +1,61 @@
+# ChuckStick
+
+![ChuckStick, a homebrew HF whip antenna](docs/images/banner.png)
+
+ChuckStick is a hamstick-style HF whip antenna you can build at home. It uses a low-cost drill chuck adapter for the 3/8"-24 mount thread and a small brass collet chuck to hold the whip. One stick covers one band, from 10 m to 80 m.
+
+**[Build guide](docs/build-guide.md)** · [Parts list](docs/parts-list.md) · [Band table](docs/band-table.md) · [Tuning](docs/tuning.md) · [Mounting and ground](docs/mounting.md) · [Mounting on a car](docs/mounting.md#mounting-on-a-car) · [Troubleshooting](docs/troubleshooting.md) · [How it works](docs/how-it-works.md) · [Safety](docs/safety.md)
+
+> **Not yet built or measured.** The coil numbers are calculated, and some part sizes are estimates. Use it on a balcony, in the field or on a parked vehicle. Do not drive with it. Read [Safety](docs/safety.md) first.
+
+## What goes where
+
+![Labelled view of the antenna](docs/images/overview.png)
+
+- **Mount end:** the hex shank of a drill chuck adapter is glued into the pipe. Its other end is the 3/8"-24 thread.
+- **Coil:** enamelled wire, close-wound, at a height that keeps it clear of the whip.
+- **Whip end:** the collet chuck grips a 3 mm whip. Loosen it and the whip slides into the pipe for tuning.
+
+## Inside the two ends
+
+![Cutaway of the mount end](docs/images/base-cutaway.png)
+
+![Cutaway of the whip end](docs/images/top-cutaway.png)
+
+## Plan your own
+
+The [planner](docs/planner/index.html) works out the coil for your pipe, wire and band, then draws a blueprint and a 3D view. Download this repository and open `docs/planner/index.html` in a browser. The 3D view needs an internet connection.
+
+**Print / save PDF guide** in the planner opens the [full guide page](docs/index.html) with your own sizes, turn counts and blueprint in it, ready to print or save as a PDF.
+
+![Blueprint for 20 m](docs/blueprints/20m.png)
+
+There is a [blueprint for every band](docs/band-table.md#blueprints).
+
+## Project status
+
+| Item | Status |
+|---|---|
+| Whip fits through the chuck | Confirmed on the real part with a 3 mm rod |
+| Coil numbers | Calculated. Two methods agree within 1.5% on frequency. [Not measured](docs/how-it-works.md#how-far-to-trust-the-numbers) |
+| Adapter and chuck sizes | Estimates. Measure yours |
+| Finished antenna | Not yet built or measured |
+| Strength and weatherproofing | Not tested |
+| Power handling | Not tested |
+
+If you build one, please open an issue with your band, turn count and measured frequency.
+
+## What is in this repository
+
+| Folder | Contents |
+|---|---|
+| [docs](docs) | Guides, pictures and blueprints |
+| [docs/planner](docs/planner) | The planner page and its calculations |
+| [scripts](scripts) | Tools that make the web page, band table, blueprints and wiki, and check the maths |
+| [wiki](wiki) | The same guides as wiki pages |
+
+## Licence and names
+
+Code is under the [MIT licence](LICENSE). Guides and pictures are under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [credits](CREDITS.md).
+
+ChuckStick is not affiliated with or endorsed by the makers of Hamstick antennas, or by any seller or brand named here.
